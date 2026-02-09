@@ -1,0 +1,352 @@
+<!DOCTYPE html>
+<html lang="bg">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Куиз 1 клас</title>
+<style>
+body{font-family:Arial,sans-serif;background:#667eea;margin:0;padding:15px}
+.box{max-width:550px;margin:0 auto;background:#fff;border-radius:20px;padding:25px;text-align:center;min-height:80vh}
+h1{color:#764ba2;font-size:1.7em;margin-bottom:5px}
+.sc{color:#555;margin:8px 0 15px;font-size:1.1em}
+.problem{font-size:2.5em;font-weight:bold;margin:20px 0;color:#333}
+.options{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin:15px 0}
+.opt{width:75px;height:75px;border-radius:15px;border:none;background:#764ba2;color:#fff;font-size:1.8em;font-weight:bold;cursor:pointer}
+.opt:hover{background:#667eea;transform:scale(1.08)}
+.msg{padding:12px;border-radius:12px;font-weight:bold;font-size:1.1em;margin:12px 0;min-height:20px}
+.ok{background:#d5f5e3;color:#27ae60}
+.no{background:#fadbd8;color:#e74c3c}
+.mbtn{padding:18px 20px;border-radius:14px;border:none;color:#fff;font-size:1.1em;font-weight:bold;cursor:pointer;margin:6px;width:100%;display:block}
+.mbtn:hover{opacity:.9}
+.red{background:#e74c3c}.grn{background:#27ae60}.blu{background:#3498db}.org{background:#f39c12}.pur{background:#9b59b6}
+.back{background:#aaa;color:#fff;border:none;padding:10px 22px;border-radius:10px;font-size:1em;cursor:pointer;margin-top:12px}
+.inst{background:linear-gradient(135deg,#f093fb,#f5576c);color:#fff;padding:12px;border-radius:12px;font-weight:bold;margin:12px 0}
+.sylb{padding:14px 22px;border-radius:14px;border:none;background:#764ba2;color:#fff;font-size:1.4em;font-weight:bold;cursor:pointer;margin:5px}
+.sylb:hover{background:#667eea}
+.sylb.off{opacity:.25;pointer-events:none}
+.slot{background:#f0f0f0;border:3px dashed #ccc;border-radius:10px;padding:12px 18px;font-size:1.3em;font-weight:bold;min-width:50px;cursor:pointer;display:inline-block;margin:3px}
+.slot.on{background:#d5f5e3;border-color:#27ae60}
+.wb{padding:12px 20px;border-radius:12px;border:none;background:#ffeaa7;color:#333;font-size:1.15em;font-weight:bold;cursor:pointer;margin:4px}
+.wb:hover{transform:scale(1.05)}
+.wb.off{opacity:.25;pointer-events:none}
+.drop{min-height:50px;background:#f9f9f9;border:3px dashed #ddd;border-radius:12px;padding:10px;display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin:12px 0}
+.placed{background:#a18cd1;color:#fff;padding:8px 14px;border-radius:10px;font-weight:bold;cursor:pointer;font-size:1em}
+.placed:hover{opacity:.6}
+.cbtn{width:80px;height:80px;border-radius:50%;border:none;font-size:2.2em;font-weight:bold;cursor:pointer;color:#fff;background:#e74c3c;margin:5px}
+.cbtn:hover{transform:scale(1.1)}
+.cbox{background:linear-gradient(135deg,#a8edea,#fed6e3);padding:8px 22px;border-radius:14px;display:inline-block}
+.pzc{display:inline-flex;align-items:center;justify-content:center;width:60px;height:60px;border-radius:8px;cursor:pointer;font-size:2em;margin:3px;color:#fff}
+.pzc.sel{box-shadow:0 0 0 4px gold}
+.schip{background:#fff;border:2px solid #ddd;padding:8px 14px;border-radius:10px;font-weight:bold;cursor:pointer;margin:4px;font-size:.95em;display:inline-block}
+.schip:hover{border-color:#764ba2}
+.schip.off{opacity:.2;pointer-events:none}
+.schip.on{border-color:#e74c3c;background:#ffeaa7}
+.szone{min-height:50px;background:#f8f8f8;border:2px dashed #ddd;border-radius:10px;padding:6px;margin:5px 0}
+.szchip{background:#ecf0f1;padding:4px 10px;border-radius:6px;font-size:.85em;font-weight:bold;cursor:pointer;display:inline-block;margin:2px}
+.szchip:hover{opacity:.5}
+.slab{padding:8px;border-radius:10px;color:#fff;font-weight:bold;cursor:pointer;font-size:1em;margin-bottom:3px}
+.sgrid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:12px 0;text-align:center}
+.chk{background:linear-gradient(135deg,#f093fb,#f5576c);color:#fff;border:none;padding:12px 30px;border-radius:12px;font-size:1.1em;font-weight:bold;cursor:pointer;margin:8px}
+.clr{background:#ffa751;color:#333;border:none;padding:10px 22px;border-radius:10px;font-weight:bold;cursor:pointer;margin:5px}
+</style>
+</head>
+<body>
+<div class="box" id="app"></div>
+<script>
+var score=0,qi=0,total=5,mode='',answer=0,nA=0,nB=0;
+var sylData=[
+{w:'ябълка',s:['яб','ъл','ка']},
+{w:'пеперуда',s:['пе','пе','ру','да']},
+{w:'котенце',s:['ко','тен','це']},
+{w:'слънце',s:['слън','це']},
+{w:'молив',s:['мо','лив']},
+{w:'книга',s:['кни','га']},
+{w:'цвете',s:['цве','те']},
+{w:'куче',s:['ку','че']},
+{w:'зайче',s:['зай','че']},
+{w:'мама',s:['ма','ма']}
+];
+var sylQs=[],sylPicked=[],sylShuf=[];
+var senData=[
+['Аз','обичам','да','чета.'],
+['Слънцето','грее','ярко.'],
+['Мама','готви','супа.'],
+['Котката','пие','мляко.'],
+['Децата','играят','навън.'],
+['Татко','чете','книга.']
+];
+var senQs=[],senPicked=[],senShuf=[];
+var puzData=[
+{name:'Червената шапчица',tiles:['👧','🧺','🌲','🐺','👵','🪓','🏠','😊']},
+{name:'Дядо вади ряпа',tiles:['👴','👵','👧','🐕','🐈','🐁','🌱','💪']},
+{name:'Трите прасенца',tiles:['🐷','🐷','🐷','🐺','🏠','🏡','🏘','💨']}
+];
+var pzCorrect=[],pzOrder=[],pzSel=-1,pzName='';
+var seaData=[
+{t:'🌸 Цветя цъфтят',s:'spring'},{t:'☀️ На море',s:'summer'},
+{t:'🍂 Листа падат',s:'autumn'},{t:'⛄ Вали сняг',s:'winter'},
+{t:'🐣 Птици пеят',s:'spring'},{t:'🍦 Сладолед',s:'summer'},
+{t:'🎃 Тикви',s:'autumn'},{t:'🎿 Ски',s:'winter'},
+{t:'🌧️ Пролетен дъжд',s:'spring'},{t:'🏊 Плуване',s:'summer'},
+{t:'📚 Училище',s:'autumn'},{t:'🎄 Коледа',s:'winter'}
+];
+var seaItems=[],seaPick=-1,seaZones={};
+</script>
+<script>
+function shuffle(a){var arr=a.slice();for(var i=arr.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=arr[i];arr[i]=arr[j];arr[j]=t}return arr}
+function W(h){document.getElementById('app').innerHTML=h}
+
+function goHome(){
+W('<h1>🎮 Куиз за 1 клас</h1><div class="sc">⭐ Точки: '+score+'</div>'+
+'<button class="mbtn red" onclick="bgMenu()">📝 Български език</button>'+
+'<button class="mbtn grn" onclick="litMenu()">📚 Литература - Пъзел</button>'+
+'<button class="mbtn blu" onclick="mathMenu()">🔢 Математика</button>'+
+'<button class="mbtn org" onclick="natMenu()">🌍 Родинознание</button>');
+}
+
+function finish(name){
+W('<h1>🏆 Браво!</h1><div class="problem">⭐ '+score+' точки</div>'+
+'<div class="msg ok">Край на '+name+'!</div>'+
+'<button class="mbtn grn" onclick="goHome()">🏠 Начало</button>');
+}
+
+function bgMenu(){
+W('<h1>📝 Български език</h1><div class="sc">⭐ '+score+'</div>'+
+'<button class="mbtn pur" onclick="startSyl()">🔤 Подреди срички</button>'+
+'<button class="mbtn blu" onclick="startSen()">📄 Подреди изречение</button>'+
+'<br><button class="back" onclick="goHome()">🏠 Начало</button>');
+}
+
+function startSyl(){sylQs=shuffle(sylData).slice(0,5);qi=0;nextSyl()}
+function nextSyl(){
+if(qi>=sylQs.length){finish('Срички');return}
+sylPicked=[];var q=sylQs[qi];
+sylShuf=shuffle(q.s.map(function(x,i){return{t:x,id:i}}));
+drawSyl();
+}
+function drawSyl(){
+var q=sylQs[qi];
+var h='<h1>🔤 Подреди сричките</h1>';
+h+='<div class="sc">⭐ '+score+' | '+(qi+1)+'/'+sylQs.length+'</div>';
+h+='<div class="inst">Натисни сричките в правилен ред!</div><div>';
+for(var i=0;i<q.s.length;i++){
+var txt=i<sylPicked.length?sylPicked[i].t:'___';
+var c=i<sylPicked.length?'slot on':'slot';
+h+='<div class="'+c+'" onclick="sylRem('+i+')">'+txt+'</div>';
+}
+h+='</div><div class="options">';
+for(var j=0;j<sylShuf.length;j++){
+var off=false;
+for(var k=0;k<sylPicked.length;k++){if(sylPicked[k].idx===j)off=true}
+h+='<button class="sylb'+(off?' off':'')+'" onclick="sylAdd('+j+')">'+sylShuf[j].t+'</button>';
+}
+h+='</div><div id="msg"></div>';
+h+='<button class="clr" onclick="sylPicked=[];drawSyl()">🔄 Изчисти</button> ';
+h+='<button class="chk" onclick="sylChk()">✅ Провери</button>';
+h+='<br><button class="back" onclick="bgMenu()">⬅️ Назад</button>';
+W(h);
+}
+function sylAdd(j){var q=sylQs[qi];if(sylPicked.length>=q.s.length)return;sylPicked.push({t:sylShuf[j].t,idx:j});drawSyl()}
+function sylRem(i){if(i>=sylPicked.length)return;sylPicked.splice(i,1);drawSyl()}
+function sylChk(){
+var q=sylQs[qi];var a='';for(var i=0;i<sylPicked.length;i++)a+=sylPicked[i].t;
+if(a===q.s.join('')){score+=10;qi++;
+W('<h1>🎉 Браво!</h1><div class="problem">'+q.w+'</div><div class="msg ok">+10 точки!</div>');
+setTimeout(nextSyl,1200);
+}else{document.getElementById('msg').innerHTML='<div class="msg no">❌ Опитай пак!</div>'}
+}
+
+function startSen(){senQs=shuffle(senData).slice(0,4);qi=0;nextSen()}
+function nextSen(){
+if(qi>=senQs.length){finish('Изречения');return}
+senPicked=[];var q=senQs[qi];
+senShuf=shuffle(q.map(function(x,i){return{t:x,id:i}}));
+drawSen();
+}
+function drawSen(){
+var q=senQs[qi];
+var h='<h1>📄 Подреди изречението</h1>';
+h+='<div class="sc">⭐ '+score+' | '+(qi+1)+'/'+senQs.length+'</div>';
+h+='<div class="inst">Натисни думите в правилен ред!</div>';
+h+='<div class="drop">';
+for(var i=0;i<senPicked.length;i++)h+='<span class="placed" onclick="senRem('+i+')">'+senPicked[i].t+'</span>';
+h+='</div><div class="options">';
+for(var j=0;j<senShuf.length;j++){
+var off=false;for(var k=0;k<senPicked.length;k++){if(senPicked[k].idx===j)off=true}
+h+='<button class="wb'+(off?' off':'')+'" onclick="senAdd('+j+')">'+senShuf[j].t+'</button>';
+}
+h+='</div><div id="msg"></div>';
+h+='<button class="clr" onclick="senPicked=[];drawSen()">🔄</button> ';
+h+='<button class="chk" onclick="senChk()">✅ Провери</button>';
+h+='<br><button class="back" onclick="bgMenu()">⬅️ Назад</button>';
+W(h);
+}
+function senAdd(j){senPicked.push({t:senShuf[j].t,idx:j});drawSen()}
+function senRem(i){senPicked.splice(i,1);drawSen()}
+function senChk(){
+var q=senQs[qi];var a=[];for(var i=0;i<senPicked.length;i++)a.push(senPicked[i].t);
+if(a.join(' ')===q.join(' ')){score+=10;qi++;
+W('<h1>🎉 Правилно!</h1><div class="msg ok">+10 точки!</div>');
+setTimeout(nextSen,1200);
+}else{document.getElementById('msg').innerHTML='<div class="msg no">❌ Опитай пак!</div>'}
+}
+</script>
+<script>
+function mathMenu(){
+W('<h1>🔢 Математика</h1><div class="sc">⭐ '+score+'</div>'+
+'<button class="mbtn red" onclick="startM(\'add\')">➕ Събиране</button>'+
+'<button class="mbtn blu" onclick="startM(\'sub\')">➖ Изваждане</button>'+
+'<button class="mbtn org" onclick="startM(\'cmp\')">⚖️ Сравняване</button>'+
+'<br><button class="back" onclick="goHome()">🏠 Начало</button>');
+}
+function startM(m){mode=m;qi=0;total=5;nextM()}
+function nextM(){
+if(qi>=total){finish('Математика');return}
+qi++;
+if(mode==='add'){nA=Math.floor(Math.random()*10)+1;nB=Math.floor(Math.random()*(20-nA));answer=nA+nB;drawMQ(nA+' + '+nB+' = ?')}
+else if(mode==='sub'){nA=Math.floor(Math.random()*15)+5;nB=Math.floor(Math.random()*nA);answer=nA-nB;drawMQ(nA+' - '+nB+' = ?')}
+else{nA=Math.floor(Math.random()*20)+1;nB=Math.floor(Math.random()*20)+1;if(nA>nB)answer='>';else if(nA<nB)answer='<';else answer='=';drawCQ()}
+}
+function drawMQ(txt){
+var opts=[answer];
+while(opts.length<4){var r=answer+Math.floor(Math.random()*7)-3;if(r>=0&&r<=20&&opts.indexOf(r)===-1)opts.push(r)}
+opts=shuffle(opts);
+var h='<h1>🔢 Математика</h1><div class="sc">⭐ '+score+' | '+qi+'/'+total+'</div>';
+h+='<div class="problem">'+txt+'</div><div class="options">';
+for(var i=0;i<opts.length;i++)h+='<button class="opt" onclick="mAns(this,'+opts[i]+','+answer+')">'+opts[i]+'</button>';
+h+='</div><div id="msg"></div><button class="back" onclick="mathMenu()">⬅️ Назад</button>';
+W(h);
+}
+function mAns(btn,v,c){
+if(v===c){score+=10;btn.style.background='#27ae60';
+document.getElementById('msg').innerHTML='<div class="msg ok">🎉 Вярно!</div>';
+setTimeout(nextM,1000);
+}else{btn.style.background='#e74c3c';
+document.getElementById('msg').innerHTML='<div class="msg no">❌ Грешно!</div>';
+setTimeout(function(){btn.style.background='#764ba2'},500)}
+}
+function drawCQ(){
+var h='<h1>⚖️ Сравни</h1><div class="sc">⭐ '+score+' | '+qi+'/'+total+'</div>';
+h+='<div class="problem"><span class="cbox">'+nA+'</span> ❓ <span class="cbox">'+nB+'</span></div>';
+h+='<div class="options">';
+h+='<button class="cbtn" onclick="cAns(this,\'&lt;\')">&lt;</button>';
+h+='<button class="cbtn" onclick="cAns(this,\'=\')">=</button>';
+h+='<button class="cbtn" onclick="cAns(this,\'&gt;\')">&gt;</button>';
+h+='</div><div id="msg"></div><button class="back" onclick="mathMenu()">⬅️ Назад</button>';
+W(h);
+}
+function cAns(btn,v){
+var d=document.createElement('textarea');d.innerHTML=v;var val=d.value;
+if(val===answer){score+=10;btn.style.background='#27ae60';
+document.getElementById('msg').innerHTML='<div class="msg ok">🎉 Правилно!</div>';
+setTimeout(nextM,1000);
+}else{btn.style.background='#333';
+document.getElementById('msg').innerHTML='<div class="msg no">❌ Грешно!</div>';
+setTimeout(function(){btn.style.background='#e74c3c'},500)}
+}
+
+function litMenu(){
+W('<h1>📚 Литература</h1><div class="sc">⭐ '+score+'</div>'+
+'<button class="mbtn grn" onclick="startPz(0)">🧢 Червената шапчица</button>'+
+'<button class="mbtn pur" onclick="startPz(1)">👴 Дядо вади ряпа</button>'+
+'<button class="mbtn org" onclick="startPz(2)">🐷 Трите прасенца</button>'+
+'<br><button class="back" onclick="goHome()">🏠 Начало</button>');
+}
+function startPz(idx){
+var p=puzData[idx];pzCorrect=p.tiles.slice();pzOrder=shuffle(p.tiles.slice());pzSel=-1;pzName=p.name;drawPz();
+}
+function drawPz(){
+var colors=['#e74c3c','#3498db','#2ecc71','#f39c12','#9b59b6','#1abc9c','#e67e22','#e84393'];
+var h='<h1>🧩 '+pzName+'</h1><div class="sc">⭐ '+score+'</div>';
+h+='<div class="inst">Натисни 2 картинки за размяна!</div>';
+h+='<p style="color:#888;font-size:.85em">Ред: '+pzCorrect.join(' ')+'</p><div>';
+for(var i=0;i<pzOrder.length;i++){
+h+='<div class="pzc'+(i===pzSel?' sel':'')+'" style="background:'+colors[i]+'" onclick="pzCl('+i+')">'+pzOrder[i]+'</div>';
+}
+h+='</div><div id="msg"></div>';
+h+='<button class="chk" onclick="pzChk()">✅ Провери</button>';
+h+='<br><button class="back" onclick="litMenu()">⬅️ Назад</button>';
+W(h);
+}
+function pzCl(i){
+if(pzSel===-1){pzSel=i;drawPz()}
+else{var t=pzOrder[pzSel];pzOrder[pzSel]=pzOrder[i];pzOrder[i]=t;pzSel=-1;drawPz()}
+}
+function pzChk(){
+var ok=true;for(var i=0;i<pzOrder.length;i++){if(pzOrder[i]!==pzCorrect[i]){ok=false;break}}
+if(ok){score+=20;
+document.getElementById('msg').innerHTML='<div class="msg ok">🎉 Браво! +20 точки!</div>';
+}else{document.getElementById('msg').innerHTML='<div class="msg no">❌ Още не е наред!</div>'}
+}
+</script>
+<script>
+function natMenu(){
+W('<h1>🌍 Родинознание</h1><div class="sc">⭐ '+score+'</div>'+
+'<button class="mbtn grn" onclick="startSea()">🌸 Свържи със сезона</button>'+
+'<br><button class="back" onclick="goHome()">🏠 Начало</button>');
+}
+function startSea(){
+seaItems=shuffle(seaData.slice());seaPick=-1;
+seaZones={spring:[],summer:[],autumn:[],winter:[]};
+drawSea();
+}
+function drawSea(){
+var h='<h1>🌸 Сезони</h1><div class="sc">⭐ '+score+'</div>';
+h+='<div class="inst">1. Натисни картичка 2. Натисни сезона</div>';
+h+='<div>';
+for(var i=0;i<seaItems.length;i++){
+var placed=false;
+for(var s in seaZones){for(var k=0;k<seaZones[s].length;k++){if(seaZones[s][k].idx===i)placed=true}}
+var cls='schip';
+if(placed)cls+=' off';
+if(i===seaPick)cls+=' on';
+h+='<div class="'+cls+'" onclick="seaSel('+i+')">'+seaItems[i].t+'</div>';
+}
+h+='</div><div class="sgrid">';
+var names={spring:'🌸 Пролет',summer:'☀️ Лято',autumn:'🍂 Есен',winter:'❄️ Зима'};
+var cols={spring:'#27ae60',summer:'#f39c12',autumn:'#e67e22',winter:'#3498db'};
+for(var s in names){
+h+='<div><div class="slab" style="background:'+cols[s]+'" onclick="seaDrop(\''+s+'\')">'+names[s]+'</div>';
+h+='<div class="szone">';
+for(var k=0;k<seaZones[s].length;k++){
+h+='<div class="szchip" onclick="seaBack(\''+s+'\','+k+')">'+seaZones[s][k].t+'</div>';
+}
+h+='</div></div>';
+}
+h+='</div><div id="msg"></div>';
+h+='<button class="chk" onclick="seaChk()">✅ Провери</button>';
+h+='<br><button class="back" onclick="natMenu()">⬅️ Назад</button>';
+W(h);
+}
+function seaSel(i){seaPick=i;drawSea()}
+function seaDrop(s){
+if(seaPick===-1)return;
+seaZones[s].push({t:seaItems[seaPick].t,s:seaItems[seaPick].s,idx:seaPick});
+seaPick=-1;drawSea();
+}
+function seaBack(s,k){
+seaZones[s].splice(k,1);drawSea();
+}
+function seaChk(){
+var allPlaced=0,correct=0;
+for(var s in seaZones){
+for(var k=0;k<seaZones[s].length;k++){
+allPlaced++;
+if(seaZones[s][k].s===s)correct++;
+}
+}
+if(allPlaced<seaItems.length){
+document.getElementById('msg').innerHTML='<div class="msg no">Разпредели всички!</div>';return;
+}
+if(correct===allPlaced){
+score+=30;
+document.getElementById('msg').innerHTML='<div class="msg ok">🎉 Всичко вярно! +30 точки!</div>';
+}else{
+document.getElementById('msg').innerHTML='<div class="msg no">❌ '+correct+'/'+allPlaced+' верни. Опитай пак!</div>';
+}
+}
+
+goHome();
+</script>
+</body>
+</html>
